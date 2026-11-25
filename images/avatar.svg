@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <style>
+    .sky-1 { stop-color: #cbd9ec; }
+    .sky-2 { stop-color: #f7efe9; }
+    .far { fill: #c2cae2; }
+    .cloud { fill: #e2d9e4; }
+    .rock { fill: #7a5a3c; }
+    .rock-shade { fill: #643716; }
+    .snow { fill: #e6eff9; }
+    .snow-shade { fill: #a5b8cf; }
+    .green { fill: #7db84d; }
+    .green-deep { fill: #4e8a3f; }
+    @media (prefers-color-scheme: dark) {
+      .sky-1 { stop-color: #060a20; }
+      .sky-2 { stop-color: #4a3b63; }
+      .far { fill: #262a55; }
+      .cloud { fill: #4f4a76; }
+      .rock { fill: #8a6d62; }
+      .rock-shade { fill: #65494a; }
+      .snow { fill: #cad7ed; }
+      .snow-shade { fill: #6375a0; }
+      .green { fill: #3c5f46; }
+      .green-deep { fill: #2a4434; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" class="sky-1"/>
+      <stop offset="1" class="sky-2"/>
+    </linearGradient>
+    <clipPath id="frame">
+      <circle cx="120" cy="120" r="120"/>
+    </clipPath>
+    <mask id="letter">
+      <rect width="240" height="240" fill="#fff"/>
+      <path d="M120 100 104 132H136Z" fill="#000"/>
+      <path d="M120 150 90 210H150Z" fill="#000"/>
+    </mask>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="240" height="240" fill="url(#sky)"/>
+    <path class="cloud" transform="translate(150 62) scale(0.36)" d="M24 66C11 66 3 57 6 48 9 39 20 35 30 39 30 25 44 16 59 21 66 7 86 1 102 8 116-1 140 4 147 21 162 16 178 25 177 39 190 39 199 50 195 58 193 63 187 66 180 66Z"/>
+    <path class="far" d="M0 170 30 150 58 166 84 142 120 168 158 140 190 162 218 146 240 160V240H0Z"/>
+    <g mask="url(#letter)">
+      <path class="rock" d="M120 40 40 200H120Z"/>
+      <path class="rock-shade" d="M120 40 200 200H120Z"/>
+      <path class="snow" d="M120 40 93 94 102 87 110 97 120 89Z"/>
+      <path class="snow-shade" d="M120 40 147 94 138 88 130 99 120 89Z"/>
+    </g>
+    <path class="green-deep" d="M0 196C40 188 80 200 120 195 160 190 200 198 240 192V240H0Z"/>
+    <path class="green" d="M0 212C50 206 96 216 146 211 190 207 220 213 240 211V240H0Z"/>
+  </g>
+</svg>

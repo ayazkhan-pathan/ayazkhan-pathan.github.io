@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <style>
+    .sky { fill: #d6e1ef; }
+    .rock { fill: #7a5a3c; }
+    .rock-shade { fill: #643716; }
+    .snow { fill: #ffffff; }
+    .green { fill: #7db84d; }
+    @media (prefers-color-scheme: dark) {
+      .sky { fill: #1a1f48; }
+      .rock { fill: #b88a62; }
+      .rock-shade { fill: #9a6c45; }
+      .snow { fill: #e6eff9; }
+      .green { fill: #5c9a5f; }
+    }
+  </style>
+  <defs>
+    <clipPath id="frame">
+      <circle cx="32" cy="32" r="32"/>
+    </clipPath>
+    <mask id="letter">
+      <rect width="64" height="64" fill="#fff"/>
+      <path d="M32 27 28 35H36Z" fill="#000"/>
+      <path d="M32 41 24 58H40Z" fill="#000"/>
+    </mask>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect class="sky" width="64" height="64"/>
+    <g mask="url(#letter)">
+      <path class="rock" d="M32 7 8 55H32Z"/>
+      <path class="rock-shade" d="M32 7 56 55H32Z"/>
+      <path class="snow" d="M32 7 24 23 28 21 32 24 36 21 40 23Z"/>
+    </g>
+    <path class="green" d="M0 54C16 51 48 51 64 54V64H0Z"/>
+  </g>
+</svg>
