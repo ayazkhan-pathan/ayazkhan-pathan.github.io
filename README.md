@@ -21,7 +21,7 @@ snow. The site is one HTML page and one stylesheet, with no JavaScript.
 | Pictures | A monogram avatar (the letter A drawn as a peak) and two illustrations, a game controller and a microphone, drawn in the same style as the scene |
 | Type | Sacramento for the signature, Montserrat for headings, Merriweather for text |
 | Accessibility | Semantic landmarks and headings; WCAG contrast of 5.05:1 or more for body-size text, 4.77:1 or more for headings and at least 3.5:1 for the large script title on the sky; visible focus rings; motion off when reduced motion is requested |
-| Widths checked | 360, 390, 600, 768, 1,280 and 1,920 px in light and dark mode, and the night sky at 1,323 window sizes from 280 to 2,560 px |
+| Widths checked | 360, 390, 600, 768, 1,280 and 1,920 px in light and dark mode, and the night sky at 1,292 window sizes from 280 to 2,560 px, pixel-checked at 56 common ones |
 
 <p align="center"><img src="docs/images/dark.png" alt="The same page in dark mode: a navy night sky with small white stars, a glowing moon at the upper right and dim purple clouds; the orange script title and the pale subtitle Applied machine learning; the mountain with pale blue moonlit snow, dark rock and dark green meadows. Below, on a near-black page, the round monogram avatar at night, the orange heading What I work on, and the intro text in light grey." width="100%"></p>
 <p align="center"><sub><i>Dark mode, which follows the system setting, at 1,280 px.</i></sub></p>
@@ -44,11 +44,11 @@ snow. The site is one HTML page and one stylesheet, with no JavaScript.
 - Each star's position is a percentage of the star layer, which covers the top three quarters of
   the header, so the stars keep their places in the sky at any width. On screens 704 px wide or
   less, ten that would crowd the moon, a cloud or each other are hidden, and six others fill gaps
-  in the sky around the title.
+  in the sky around the title (three on the narrowest phones, where the title takes the width).
 - A mask hides the stars over a rectangle around the title and subtitle, sized from the same custom
   properties that set the title's position and size, so no star shows behind the text. Its edge is
-  soft over 6 px: the stars are placed so that none sits on it at common screen sizes, and at other
-  sizes a star that does is dimmed rather than cut.
+  soft over 6 px. At 56 common screen and window sizes every star shows whole or not at all, clear
+  of the mask's edge and the clouds' outlines; at other sizes a star on the edge is dimmed, not cut.
 - Each twinkling star runs on one of seven periods, from 6.4 to 12.4 s, with its own starting
   point. For most of the period it shines steadily; for about the last sixth it shimmers: it dims,
   flares to 1.35 times its size, dims again and settles. The largest stars stay steady.
