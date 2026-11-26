@@ -170,12 +170,15 @@ img {
 
 .hero {
   --scene-w: clamp(760px, 100vw, 1600px);
+  --scene-h: calc(var(--scene-w) * 0.266);
+  --pad-top: clamp(5.5rem, 15vh, 9.5rem);
+  --title: min(clamp(4.5rem, 3rem + 6.5vw, 8.5rem), (100vw - 3rem) / 3.75);
+  --drift: clamp(4rem, 9vw, 10rem);
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  --scene-h: calc(var(--scene-w) * 0.266);
   min-height: max(32rem, calc(var(--scene-h) + 19rem), min(88vh, calc(var(--scene-h) + 26rem)));
-  padding: clamp(5.5rem, 15vh, 9.5rem) 1.5rem 0;
+  padding: var(--pad-top) 1.5rem 0;
   background: linear-gradient(180deg, var(--sky-1) 0%, var(--sky-2) 36%, var(--sky-3) 70%, var(--sky-4) 100%);
 }
 
@@ -195,6 +198,11 @@ img {
   display: none;
 }
 
+.tw {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
 .range-far { z-index: 1; }
 .clouds { z-index: 2; }
 .range-near { z-index: 3; }
@@ -211,17 +219,20 @@ img {
   display: block;
   height: auto;
   fill: url(#cloud-shade);
-  animation: drift var(--t, 80s) ease-in-out infinite alternate;
+  animation: drift var(--t) ease-in-out var(--d) infinite alternate;
 }
 
-.cloud-1 { --t: 70s; --dx: -4vw; top: 10%; left: 67%; width: clamp(7rem, 12vw, 12.5rem); }
-.cloud-2 { --t: 95s; --dx: 7vw; top: 33%; left: 9%; width: clamp(8rem, 15vw, 15rem); }
-.cloud-3 { --t: 120s; --dx: 3vw; top: 7%; left: 27%; width: clamp(4.5rem, 7vw, 7.5rem); opacity: 0.75; }
-.cloud-4 { --t: 85s; --dx: -6vw; top: 52%; left: 80%; width: clamp(6.5rem, 11vw, 11rem); }
-.cloud-5 { --t: 75s; --dx: 4vw; bottom: 21%; left: calc(50% - min(23rem, 36vw)); width: clamp(6rem, 9vw, 9.5rem); opacity: 0.92; }
+/* Each cloud drifts --k times --drift and back. It starts early in its pass (--d), so none
+   turns back in the first half-minute or so. */
+
+.cloud-1 { --t: 48s; --d: -10s; --k: -0.45; top: 10%; left: 67%; width: clamp(7rem, 12vw, 12.5rem); }
+.cloud-2 { --t: 62s; --d: -6s; --k: 0.7; top: 33%; left: 9%; width: clamp(8rem, 15vw, 15rem); }
+.cloud-3 { --t: 70s; --d: -18s; --k: 0.6; top: 7%; left: 27%; width: clamp(4.5rem, 7vw, 7.5rem); opacity: 0.75; }
+.cloud-4 { --t: 54s; --d: -12s; --k: -1; top: 52%; left: 80%; width: clamp(6.5rem, 11vw, 11rem); }
+.cloud-5 { --t: 50s; --d: -5s; --k: 0.7; bottom: 21%; left: calc(50% - min(23rem, 36vw)); width: clamp(6rem, 9vw, 9.5rem); opacity: 0.92; }
 
 @keyframes drift {
-  to { transform: translateX(var(--dx, 4vw)); }
+  to { transform: translateX(calc(var(--k) * var(--drift))); }
 }
 
 .hero-text {
@@ -231,7 +242,7 @@ img {
 
 .hero h1 {
   font-family: "Sacramento", cursive;
-  font-size: clamp(4.5rem, 3rem + 6.5vw, 8.5rem);
+  font-size: var(--title);
   line-height: 1;
   color: var(--signature);
   text-shadow: 0 0 1.25rem var(--signature-glow);
@@ -241,7 +252,7 @@ img {
   margin: 1.2rem 0 0;
   font-family: "Montserrat", sans-serif;
   font-weight: 500;
-  font-size: clamp(1.05rem, 0.9rem + 0.7vw, 1.5rem);
+  font-size: min(clamp(1.05rem, 0.9rem + 0.7vw, 1.5rem), (100vw - 3rem) / 15);
   letter-spacing: 0.06em;
   color: var(--tagline);
 }
@@ -463,8 +474,11 @@ h2 {
     min-height: max(30rem, calc(var(--scene-h) + 17rem), min(88vh, calc(var(--scene-h) + 22rem)));
   }
 
-  .stars {
-    --clear-w: 62%;
+  /* On a narrow sky, some stars would crowd the moon, a cloud or each other, and a few others
+     fill gaps the title leaves */
+
+  .stars .wide {
+    display: none;
   }
 
   .site-footer {
@@ -479,8 +493,8 @@ h2 {
     letter-spacing: 0.03em;
   }
 
-  .cloud-1 { left: 62%; }
-  .cloud-2 { top: 50%; left: 3%; --dx: 4vw; }
+  .cloud-1 { top: min(10%, calc(var(--pad-top) - 3.8rem)); left: 62%; --k: 0.6; }
+  .cloud-2 { top: 50%; left: 3%; --k: 0.6; }
   .cloud-4 { top: 58%; left: 70%; }
 }
 
@@ -495,14 +509,31 @@ h2 {
   }
 }
 
+@media (min-width: 44.01rem) {
+  .stars .narrow {
+    display: none;
+  }
+}
+
 @media (min-width: 44.01rem) and (max-width: 64rem) {
-  .cloud-2 { left: 2%; --dx: -2vw; }
+  .cloud-1 { top: min(10%, calc(var(--pad-top) - 3.8rem)); left: 63%; }
+  .cloud-2 { left: 2%; --k: -0.25; }
 }
 
 /* Night */
 
 @media (prefers-color-scheme: dark) {
+  /* Two gradient masks, one clear over a column through the text and one clear over a band
+     through it. Mask layers add, so stars are hidden only where both are clear: a rectangle
+     around the title and tagline. A short soft edge dims a star that sits right on it rather
+     than slicing it. The title's ink is about 3.75 times its font size wide, so --hole-x, half
+     the rectangle's width, is 1.87 times it plus a margin. */
+
   .stars {
+    --hole-x: calc(var(--title) * 1.87 + 1.5rem);
+    --hole-top: calc(var(--pad-top) - 2rem);
+    --hole-bottom: calc(var(--pad-top) + var(--title) + 4.5rem);
+    --fade: 0.375rem;
     position: absolute;
     inset: 0 0 auto;
     z-index: 0;
@@ -510,8 +541,12 @@ h2 {
     width: 100%;
     height: 75%;
     fill: #fdf8e8;
-    -webkit-mask-image: radial-gradient(ellipse var(--clear-w, 34%) 30% at 50% 36%, transparent 55%, #000 100%);
-    mask-image: radial-gradient(ellipse var(--clear-w, 34%) 30% at 50% 36%, transparent 55%, #000 100%);
+    -webkit-mask-image:
+      linear-gradient(to right, #000 calc(50% - var(--hole-x) - var(--fade)), transparent calc(50% - var(--hole-x)), transparent calc(50% + var(--hole-x)), #000 calc(50% + var(--hole-x) + var(--fade))),
+      linear-gradient(#000 calc(var(--hole-top) - var(--fade)), transparent var(--hole-top), transparent var(--hole-bottom), #000 calc(var(--hole-bottom) + var(--fade)));
+    mask-image:
+      linear-gradient(to right, #000 calc(50% - var(--hole-x) - var(--fade)), transparent calc(50% - var(--hole-x)), transparent calc(50% + var(--hole-x)), #000 calc(50% + var(--hole-x) + var(--fade))),
+      linear-gradient(#000 calc(var(--hole-top) - var(--fade)), transparent var(--hole-top), transparent var(--hole-bottom), #000 calc(var(--hole-bottom) + var(--fade)));
   }
 
   .moon {
@@ -523,8 +558,9 @@ h2 {
     width: clamp(5rem, 7vw, 8rem);
   }
 
-  .tw-a { animation: twinkle 4.5s ease-in-out infinite; }
-  .tw-b { animation: twinkle 6.5s ease-in-out 1.5s infinite; }
+  .tw {
+    animation: twinkle var(--t) ease-in-out var(--d) infinite;
+  }
 
   .avatar {
     box-shadow: 0 0 0 2px var(--ring), 0 1.5rem 3rem -1.5rem rgba(0, 0, 0, 0.8);
@@ -544,8 +580,14 @@ h2 {
   }
 }
 
+/* Steady for most of each period, then a short shimmer: dim, flare, dim, settle */
+
 @keyframes twinkle {
-  50% { opacity: 0.25; }
+  0%, 84%, 100% { opacity: 1; transform: none; }
+  87% { opacity: 0.3; transform: scale(0.75); }
+  90% { opacity: 1; transform: scale(1.35); }
+  93% { opacity: 0.5; transform: scale(0.9); }
+  96% { opacity: 1; transform: scale(1.1); }
 }
 
 /* Gentle depth on scroll, where the browser supports scroll-linked animation */
@@ -563,6 +605,14 @@ h2 {
       animation-timeline: scroll(root);
       animation-range: 0 90vh;
     }
+
+    /* The stars' clear zone rises with the title */
+
+    .stars {
+      animation: lift-clear linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90vh;
+    }
   }
 }
 
@@ -574,10 +624,20 @@ h2 {
   to { transform: translateY(-3.5rem); opacity: 0.35; }
 }
 
+@keyframes lift-clear {
+  from {
+    -webkit-mask-position: 0 0, 0 0;
+    mask-position: 0 0, 0 0;
+  }
+  to {
+    -webkit-mask-position: 0 0, 0 -3.5rem;
+    mask-position: 0 0, 0 -3.5rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cloud,
-  .tw-a,
-  .tw-b {
+  .tw {
     animation: none;
   }
 

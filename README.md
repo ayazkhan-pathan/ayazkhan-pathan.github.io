@@ -16,12 +16,12 @@ snow. The site is one HTML page and one stylesheet, with no JavaScript.
 | Part | Details |
 |---|---|
 | Content | Header, intro, gaming and public speaking, contact section, and footer links to GitHub, LinkedIn, Instagram and Facebook |
-| Scene | Two distant ranges with haze, the mountain with brown rock and green meadows, and five lilac clouds that drift slowly to and fro, each pass taking 70 to 120 s |
-| Night | About fifty stars, a third of them twinkling, and a darker palette for the whole page below the header |
+| Scene | Two distant ranges with haze, the mountain with brown rock and green meadows, and five lilac clouds that drift gently to and fro, each pass taking 48 to 70 s |
+| Night | 48 stars, 13 of them twinkling, kept clear of the title and the moon (narrow screens swap ten of them for six placed around the title), and a darker palette for the whole page below the header |
 | Pictures | A monogram avatar (the letter A drawn as a peak) and two illustrations, a game controller and a microphone, drawn in the same style as the scene |
 | Type | Sacramento for the signature, Montserrat for headings, Merriweather for text |
 | Accessibility | Semantic landmarks and headings; WCAG contrast of 5.05:1 or more for body-size text, 4.77:1 or more for headings and at least 3.5:1 for the large script title on the sky; visible focus rings; motion off when reduced motion is requested |
-| Widths checked | 360, 390, 600, 768, 1,280 and 1,920 px, in light and dark mode |
+| Widths checked | 360, 390, 600, 768, 1,280 and 1,920 px in light and dark mode, and the night sky at 1,323 window sizes from 280 to 2,560 px |
 
 <p align="center"><img src="docs/images/dark.png" alt="The same page in dark mode: a navy night sky with small white stars, a glowing moon at the upper right and dim purple clouds; the orange script title and the pale subtitle Applied machine learning; the mountain with pale blue moonlit snow, dark rock and dark green meadows. Below, on a near-black page, the round monogram avatar at night, the orange heading What I work on, and the intro text in light grey." width="100%"></p>
 <p align="center"><sub><i>Dark mode, which follows the system setting, at 1,280 px.</i></sub></p>
@@ -40,9 +40,25 @@ snow. The site is one HTML page and one stylesheet, with no JavaScript.
 - The scene is drawn 1,600 units wide and displayed between 760 px and 1,600 px wide, centred and
   pinned to the bottom of the header. Phones see the central peaks; wide screens see the ranges and
   meadows continue past the edges of the drawing. The header is always tall enough for the title to
-  clear the summit.
-- In browsers that support scroll-driven animation, the distant ranges sink and the title lifts and
-  fades a little as you scroll. Other browsers show the page without it.
+  clear the summit, and on the narrowest phones the title and subtitle shrink to stay on one line.
+- Each star's position is a percentage of the star layer, which covers the top three quarters of
+  the header, so the stars keep their places in the sky at any width. On screens 704 px wide or
+  less, ten that would crowd the moon, a cloud or each other are hidden, and six others fill gaps
+  in the sky around the title.
+- A mask hides the stars over a rectangle around the title and subtitle, sized from the same custom
+  properties that set the title's position and size, so no star shows behind the text. Its edge is
+  soft over 6 px: the stars are placed so that none sits on it at common screen sizes, and at other
+  sizes a star that does is dimmed rather than cut.
+- Each twinkling star runs on one of seven periods, from 6.4 to 12.4 s, with its own starting
+  point. For most of the period it shines steadily; for about the last sixth it shimmers: it dims,
+  flares to 1.35 times its size, dims again and settles. The largest stars stay steady.
+- Every cloud's drift is a multiple of one length that grows with the window width, within limits.
+  Each cloud starts early in its pass, so the sky is already moving when the page opens and no
+  cloud turns back in the first 38 s.
+- In browsers that support scroll-driven animation, the distant ranges sink as you scroll, and the
+  title and subtitle lift and fade, with the star-free rectangle rising alongside them. Other
+  browsers show the page without these effects. When the system asks for reduced motion, the clouds
+  and stars hold still and the scroll effects are off.
 
 ## Run it locally
 
